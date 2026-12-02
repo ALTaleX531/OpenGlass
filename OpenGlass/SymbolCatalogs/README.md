@@ -11,7 +11,7 @@ DBI age. The maintained corpus stays in the common directory. See [CPU target se
 
 ## Source format
 
-Unpublished catalog format 2 has one `index.json` per architecture. The index stores the architecture, the DbgHelp version and SHA-256 used for resolution, and an explicit list of `MODULE/BUILD.json` shards. Module builds come from each projection schema's `known_builds`, which determines recognized builds and shard inventory rather than whether a shard contains catalog records. See the [Pre-resolved symbol catalog](https://github.com/ALTaleX531/OpenGlass/wiki/Pre-resolved-symbol-catalog) wiki page for current user-visible coverage.
+Catalog format 2 has one `index.json` per architecture. The index stores the architecture, the DbgHelp version and SHA-256 used for resolution, and an explicit list of `MODULE/BUILD.json` shards. Module builds come from each projection schema's `known_builds`, which determines recognized builds and shard inventory rather than whether a shard contains catalog records. See the [Pre-resolved symbol catalog](https://github.com/ALTaleX531/OpenGlass/wiki/Pre-resolved-symbol-catalog) wiki page for current user-visible coverage.
 
 Each record contains a numeric revision, PDB name/GUID/DBI age/SHA-256, and stable Symbol IDs with exact DbgHelp `UNDNAME_COMPLETE` names and RVAs. Architecture, module, build and resolver are inherited from the index/shard. There is no `image` object, PE hash, timestamp or size in a catalog record.
 
@@ -24,7 +24,7 @@ Runtime matches the loaded module's CodeView identity and stages base-plus-RVA a
 ## Known availability limits
 
 - Windows Server 2022 build 20348 is not indexed by Winbindex, so audits use explicitly supplied PE/PDB pairs.
-- As of 2026-10-28, Microsoft Symbol Server returns HTTP 404 for the PDB matching uDWM.dll 10.0.28000.1896. The catalog has no record for that module revision.
+- As of 2026-12-02, Microsoft Symbol Server returns HTTP 404 for uDWM.dll and dwmcore.dll 10.0.28000.1896 PDBs, with no catalog record for either revision.
 
 ## Collection and replay
 
