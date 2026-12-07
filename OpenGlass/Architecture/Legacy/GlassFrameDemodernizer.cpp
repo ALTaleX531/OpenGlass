@@ -111,7 +111,7 @@ HRESULT GlassFrameDemodernizer::MyCTopLevelWindow_ValidateVisual(uDWM::CTopLevel
 	systemBackdropType = (uDWM::g_versionInfo.build == os::build_w11_21h2 ? DWMSBT_AUTO : DWMSBT_NONE);
 	if (
 		g_systemBackdrop &&
-		extendedFrameMargins.cyTopHeight == 0
+		extendedFrameMargins.cyTopHeight <= 1
 	)
 	{
 		// known issue: 
@@ -123,6 +123,17 @@ HRESULT GlassFrameDemodernizer::MyCTopLevelWindow_ValidateVisual(uDWM::CTopLevel
 		extendedFrameMargins.cxLeftWidth = 0x7FFFFFFF;
 		extendedFrameMargins.cxRightWidth = 0x7FFFFFFF;
 		extendedFrameMargins.cyBottomHeight = 0x7FFFFFFF;
+	}
+	if (
+		g_systemBackdrop &&
+		(
+			extendedFrameMargins.cyTopHeight == 0x7FFFFFFF ||
+			extendedFrameMargins.cxLeftWidth == 0x7FFFFFFF ||
+			extendedFrameMargins.cxRightWidth == 0x7FFFFFFF ||
+			extendedFrameMargins.cyBottomHeight == 0x7FFFFFFF
+		)
+	)
+	{
 		nonclientAttribute |= 8;
 	}
 	
